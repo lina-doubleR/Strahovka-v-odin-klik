@@ -1,0 +1,6 @@
+[
+  {"id": "phone", "name": "Смартфон Orbit X", "price": 29990},
+  {"id": "buds", "name": "Беспроводные наушники Sound Mini", "price": 5990},
+  {"id": "laptop", "name": "Ноутбук Nord 14", "price": 64990},
+  {"id": "scooter", "name": "Электросамокат City Go", "price": 38990}
+]
