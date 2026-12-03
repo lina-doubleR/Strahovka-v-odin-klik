@@ -20,6 +20,11 @@ from pathlib import Path
 DATA_DIR = Path(__file__).parent / "data"
 STORE_PATH = DATA_DIR / "store.json"
 
+CATEGORY_POLICY = {                       # категория товара → id полиса, по названию категории
+    "Электроника": "A",
+    "Спорт и отдых": "B",
+}
+
 CLAUSE_TYPE_RU = {
     "coverage": "покрытие",
     "exclusion": "исключение",
@@ -44,6 +49,16 @@ def load_policies() -> dict:
 def load_products() -> list:
     return _load_json("products.json")
 
+def policy_for_category(category: str) -> str | None:
+    """Id полиса по названию категории товара. Нет категории/полиса → None, а не заглушка."""
+    return CATEGORY_POLICY.get(category)
+
+
+def suggest_policy_for_product(policies: dict, product: dict) -> dict | None:
+    """Товар из категории → соответствующий полис. Ничего не выдумывает: нет категории → None."""
+    pid = policy_for_category(product.get("category", ""))
+    return policies.get(pid)
+
 
 # ---------- деньги и даты ----------
 
@@ -53,8 +68,10 @@ def fmt_money(amount: int) -> str:
 
 
 def policy_price(policy: dict, item_price: int) -> int:
-    """Цена полиса = процент от цены товара, но не меньше минимума."""
+    """Цена полиса: фиксированная (int) ИЛИ процент от цены товара с минимумом (dict)."""
     p = policy["price"]
+    if isinstance(p, int):
+        return p
     return max(p["min"], int(item_price * p["rate"] + 0.5))
 
 
@@ -84,18 +101,18 @@ def fmt_date(d: date) -> str:
 
 
 def calc_payout(policy: dict, item_price: int, damage: int) -> dict:
-    """Расчёт выплаты по пунктам 4.1 и 4.2: сначала франшиза, потом лимит."""
-    after_deductible = max(damage - policy["deductible"], 0)
-    cap = min(policy["limit"], item_price)
+    """Правило из «мои полисы», п. 4.1: выплата = min(сумма ущерба, лимит). Франшиза 0."""
+    deductible = policy.get("deductible", 0)   # у A и B всегда 0
+    after_deductible = max(damage - deductible, 0)
+    cap = policy["limit"]                      # кап по чеку в п. 4.1 нет — был в старом BASIC/PLUS
     payout = min(after_deductible, cap)
     return {
         "damage": damage,
-        "deductible": policy["deductible"],
+        "deductible": deductible,
         "after_deductible": after_deductible,
         "cap": cap,
         "payout": payout,
     }
-
 
 # ---------- вердикт и его проверка ----------
 
