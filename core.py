@@ -143,7 +143,7 @@ MIN_QUOTE_LEN = 20  # слишком короткая цитата («не по�
 
 def _norm_quote(text: str) -> str:
     text = text.strip().lstrip("«“„\"' ")  # открывающие кавычки
-    text = re.sub(r"^\[?\d+\.\d+\]?[.:)]?\s*", "", text)  # номер пункта в начале
+    text = re.sub(r"^$$?\d+(?:\.\d+)*$$?[.:)]?\s*", "", text)  # номер пункта (1.1, 2.1.1, [4.2]) в начале
     return _norm(text).strip(" .…")
 
 
