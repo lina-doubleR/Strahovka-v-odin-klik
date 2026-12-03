@@ -78,14 +78,16 @@ def menu_buy(store: dict) -> None:
                      lambda p: f"{p['name']} — {core.fmt_money(p['price'])}")
     if not product:
         return
-    options = list(policies.values())
-    print(f"\nЗащита для «{product['name']}»:")
-    for p in options:
-        print(f"  • {p['name']}: {core.fmt_money(core.policy_price(p, product['price']))}, "
-              f"лимит {core.fmt_money(p['limit'])}, франшиза {core.fmt_money(p['deductible'])}")
-    policy = choose("Какой полис посмотреть подробнее?", options,
-                    lambda p: f"{p['name']} — {core.fmt_money(core.policy_price(p, product['price']))}")
+    policy = core.suggest_policy_for_product(policies, product)
     if not policy:
+        print(f"\nДля «{product['name']}» полиса нет — категория «{product.get('category', '—')}» не привязана.")
+        return
+    print(f"\nЗащита для «{product['name']}»:")
+    print(f"  • {policy['name']}: {core.fmt_money(core.policy_price(policy, product['price']))}, "
+          f"лимит {core.fmt_money(policy['limit'])}, франшиза {core.fmt_money(policy['deductible'])}")
+    policy_view = choose("Какой полис посмотреть подробнее?", [policy],
+                         lambda p: f"{p['name']} — {core.fmt_money(core.policy_price(p, product['price']))}")
+    if not policy_view:
         return
     try:
         print("\nКоротко: " + core.explain_policy(get_client(), policy))
@@ -97,7 +99,6 @@ def menu_buy(store: dict) -> None:
         record = core.issue_policy(store, product, policy)
         core.save_store(store)
         print(f"\nПолис {record['number']} оформлен: действует до {core.fmt_date(core.parse_date(record['end_date']))}.")
-
 
 # ---------- 2. «А если?..» ----------
 
