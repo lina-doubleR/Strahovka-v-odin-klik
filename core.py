@@ -142,9 +142,12 @@ MIN_QUOTE_LEN = 20  # слишком короткая цитата («не по�
 
 
 def _norm_quote(text: str) -> str:
-    text = text.strip().lstrip("«“„\"' ")  # открывающие кавычки
-    text = re.sub(r"^$$?\d+(?:\.\d+)*$$?[.:)]?\s*", "", text)  # номер пункта (1.1, 2.1.1, [4.2]) в начале
-    return _norm(text).strip(" .…")
+    import string
+    junk = chr(91) + chr(93) + string.digits + chr(46) + chr(58) + chr(45) + chr(41) + chr(32) + chr(34) + chr(39) + chr(171) + chr(187) + chr(8220) + chr(8222) + chr(8216) + chr(8217)
+    text = text.strip()
+    while text and text[0] in junk:
+        text = text[1:].lstrip(chr(32))
+    return _norm(text).strip(chr(32) + chr(46))
 
 
 def parse_json_object(text: str):
