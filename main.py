@@ -80,7 +80,8 @@ def menu_buy(store: dict) -> None:
         return
     policy = core.suggest_policy_for_product(policies, product)
     if not policy:
-        print(f"\nДля «{product['name']}» полиса нет — категория «{product.get('category', '—')}» не привязана.")
+        type_name = core.PRODUCT_TYPE_RU.get(product.get("type", ""), product.get("type", "—"))
+        print(f"\nДля «{product['name']}» полиса нет — тип «{type_name}» не привязан ни к одному полису.")
         return
     print(f"\nЗащита для «{product['name']}»:")
     print(f"  • {policy['name']}: {core.fmt_money(core.policy_price(policy, product['price']))}, "

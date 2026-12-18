@@ -20,9 +20,12 @@ from pathlib import Path
 DATA_DIR = Path(__file__).parent / "data"
 STORE_PATH = DATA_DIR / "store.json"
 
-CATEGORY_POLICY = {                       # категория товара → id полиса, по названию категории
-    "Электроника": "A",
-    "Спорт и отдых": "B",
+PRODUCT_TYPE_RU = {
+    "laptop": "Ноутбук",
+    "phone": "Смартфон",
+    "headphones": "Наушники",
+    "bike": "Велосипед",
+    "scooter": "Электросамокат",
 }
 
 CLAUSE_TYPE_RU = {
@@ -49,15 +52,21 @@ def load_policies() -> dict:
 def load_products() -> list:
     return _load_json("products.json")
 
-def policy_for_category(category: str) -> str | None:
-    """Id полиса по названию категории товара. Нет категории/полиса → None, а не заглушка."""
-    return CATEGORY_POLICY.get(category)
+def is_policy_compatible(policy: dict, product: dict) -> bool:
+    """Полис подходит именно для этого типа товара.
+
+    Категория («Электроника») слишком широкая: ноутбуку, смартфону и наушникам
+    нужны разные условия. Поэтому совместимость проверяется по явному типу.
+    """
+    product_type = str(product.get("type", "")).strip()
+    if not product_type:
+        return False
+    return product_type in [str(t) for t in policy.get("product_types", [])]
 
 
 def suggest_policy_for_product(policies: dict, product: dict) -> dict | None:
-    """Товар из категории → соответствующий полис. Ничего не выдумывает: нет категории → None."""
-    pid = policy_for_category(product.get("category", ""))
-    return policies.get(pid)
+    """Подбирает полис, совместимый с типом товара. Нет совпадения → None."""
+    return next((p for p in policies.values() if is_policy_compatible(p, product)), None)
 
 
 # ---------- деньги и даты ----------
@@ -250,6 +259,9 @@ _JUDGE_SYSTEM = """Ты проверяешь, подпадает ли ситуа
 - covered — только если ситуация прямо подпадает под пункт типа «покрытие». Укажи этот пункт.
 - not_covered — только если ситуация прямо подпадает под пункт типа «исключение». Укажи этот пункт.
 - need_info — если описания недостаточно, пункт подходит не прямо или нужны уточнения (например, справка из полиции или причина повреждения). Задай конкретные вопросы.
+- Опирайся на точный смысл слов, а не на совпадение их начал: «потух» — это не «пот», «случайно» — не «чай». Не приписывай пользователю причину, которой он не называл.
+- Объяснение обязательно должно называть причину из описания. Если причина не ясна — выбери need_info, а не отказ.
+- Используй только пункты ЭТОГО полиса: исключение из другого полиса не подходит.
 - quote копируй из пункта без изменений. Не придумывай и не пересказывай.
 - Не называй суммы выплат."""
 

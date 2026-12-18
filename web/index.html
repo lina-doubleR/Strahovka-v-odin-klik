@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Страховка в один клик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#/catalog" aria-label="На главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L19 6V11C19 15.4 16.1 18.9 12 20C7.9 18.9 5 15.4 5 11V6L12 3Z" fill="#3845DA" fill-opacity="0.12" stroke="#3845DA" stroke-width="1.5"/>
+              <path d="M9 12L11 14L15 9.5" stroke="#3845DA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Страховка<br><span class="brand-name-accent">в один клик</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a class="nav-link" href="#/catalog" data-route="catalog">Каталог</a>
+          <a class="nav-link" href="#/my-policies" data-route="my-policies">Мои полисы</a>
+        </nav>
+        <div class="header-badge">Демо-режим</div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <!-- CATALOG -->
+        <section id="view-catalog" class="view">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Каталог</p>
+              <h1 class="page-title">Выберите товар</h1>
+              <p class="page-subtitle" id="catalog-subtitle">Загрузка товаров...</p>
+            </div>
+          </div>
+          <div class="catalog-layout">
+            <div class="catalog-list" id="catalog-list" aria-live="polite"></div>
+            <aside class="promo-card promo-banner" id="catalog-promo" aria-label="Преимущества сервиса">
+              <div class="promo-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 6V11C19 15.4 16.1 18.9 12 20C7.9 18.9 5 15.4 5 11V6L12 3Z" stroke="#3845DA" stroke-width="1.5"/><path d="M9 12L11 14L15 9.5" stroke="#3845DA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="promo-kicker">Микрострахование</p>
+              <h2 class="promo-title">Защита в один<br>клик</h2>
+              <ul class="promo-features">
+                <li class="promo-feature">
+                  <span class="promo-feature-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 7V12L14.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <span>Оформление за 30 секунд</span>
+                </li>
+                <li class="promo-feature">
+                  <span class="promo-feature-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3H14L19 8V20C19 20.5523 18.5523 21 18 21H7C6.44772 21 6 20.5523 6 20V4C6 3.44772 6.44772 3 7 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 13H15M9 17H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  <span>Понятные условия на простом языке</span>
+                </li>
+                <li class="promo-feature">
+                  <span class="promo-feature-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </span>
+                  <span>Решение по заявлению — сразу</span>
+                </li>
+              </ul>
+              <p class="promo-note">Демо-сервис · расчёт и проверка условий выполняются автоматически</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- POLICY DETAIL -->
+        <section id="view-policy" class="view" hidden>
+          <div class="breadcrumbs">
+            <a class="breadcrumb-link" href="#/catalog">Каталог</a>
+          </div>
+          <div class="policy-layout">
+            <div class="policy-main">
+              <p class="eyebrow" id="policy-product-name">Товар</p>
+              <h1 class="page-title" id="policy-title">Полис</h1>
+              <p class="page-subtitle" id="policy-product-line"></p>
+
+              <div class="card section-card">
+                <h2 class="section-title">Условия простыми словами</h2>
+                <div id="policy-explanation" class="explanation-block">
+                  <p class="muted">Загружаем объяснение...</p>
+                </div>
+                <div class="explanation-fallback muted" id="policy-explanation-fallback" hidden>
+                  Объяснение от ИИ сейчас недоступно. Ниже — полные условия полиса.
+                </div>
+              </div>
+
+              <div class="card section-card">
+                <div class="coverage-grid">
+                  <div>
+                    <h3 class="subsection-title">Что покрывается</h3>
+                    <ul class="check-list" id="coverage-list"></ul>
+                  </div>
+                  <div>
+                    <h3 class="subsection-title">Исключения</h3>
+                    <ul class="cross-list" id="exclusion-list"></ul>
+                  </div>
+                </div>
+              </div>
+
+              <details class="card section-card details-card" id="full-terms">
+                <summary class="details-summary">
+                  <span class="section-title" style="margin:0">Все условия полиса</span>
+                  <span class="details-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="details-body">
+                  <ul class="clauses-list" id="clauses-list"></ul>
+                </div>
+              </details>
+
+              <div class="card section-card">
+                <div class="whatif-header">
+                  <div>
+                    <h2 class="section-title">А если?..</h2>
+                    <p class="muted">Проверьте свою ситуацию до оформления.</p>
+                  </div>
+                </div>
+                <form id="whatif-form" class="whatif-form" novalidate>
+                  <label class="field">
+                    <span class="field-label">Опишите ситуацию</span>
+                    <textarea class="input textarea" id="whatif-input" rows="3" placeholder="Например: пролил чай на ноутбук" required></textarea>
+                  </label>
+                  <div class="form-row">
+                    <button type="submit" class="btn btn-secondary" id="whatif-submit">Проверить ситуацию</button>
+                    <span class="form-hint">Это предварительный ответ до покупки, он не гарантирует выплату.</span>
+                  </div>
+                  <p class="form-error" id="whatif-error" role="status" aria-live="polite"></p>
+                </form>
+                <div id="whatif-result" class="whatif-result" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <aside class="policy-aside">
+              <div class="card buy-card">
+                <p class="eyebrow">Стоимость полиса</p>
+                <div class="buy-price" id="buy-price">—</div>
+                <p class="muted buy-price-note">На весь срок действия</p>
+                <dl class="buy-meta">
+                  <div class="buy-meta-row">
+                    <dt>Срок защиты</dt>
+                    <dd id="buy-term">—</dd>
+                  </div>
+                  <div class="buy-meta-row">
+                    <dt>Лимит выплаты</dt>
+                    <dd id="buy-limit">—</dd>
+                  </div>
+                  <div class="buy-meta-row">
+                    <dt>Франшиза</dt>
+                    <dd id="buy-deductible">—</dd>
+                  </div>
+                </dl>
+                <button class="btn btn-primary btn-full" id="issue-btn">Оформить демо-полис</button>
+                <p class="form-hint buy-note">В демо-режиме оплата не списывается.</p>
+                <p class="form-error" id="issue-error" role="status" aria-live="polite"></p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- MY POLICIES -->
+        <section id="view-my-policies" class="view" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Личный кабинет</p>
+              <h1 class="page-title">Мои полисы</h1>
+              <p class="page-subtitle">Оформленные полисы и заявления по ним.</p>
+            </div>
+          </div>
+          <div id="issue-success" class="banner banner-success" hidden></div>
+          <div id="my-policies-list" class="stack" aria-live="polite"></div>
+
+          <div class="section-block">
+            <h2 class="section-title section-title-lg">Заявления</h2>
+            <div id="my-claims-list" class="stack" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- CLAIM FORM -->
+        <section id="view-claim" class="view" hidden>
+          <div class="breadcrumbs">
+            <a class="breadcrumb-link" href="#/my-policies">Мои полисы</a>
+          </div>
+          <div class="claim-layout">
+            <div class="claim-main">
+              <p class="eyebrow" id="claim-policy-label">Полис</p>
+              <h1 class="page-title">Заявление о событии</h1>
+              <p class="page-subtitle" id="claim-product-line"></p>
+
+              <form id="claim-form" class="card section-card form-card" novalidate>
+                <div class="form-grid">
+                  <label class="field">
+                    <span class="field-label">Дата события</span>
+                    <input class="input" type="date" id="claim-event-date" required>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Сумма ущерба, ₽</span>
+                    <input class="input" type="number" id="claim-damage" min="0" step="1" placeholder="Например: 20000" required>
+                  </label>
+                </div>
+
+                <label class="field" id="discovery-date-field" hidden>
+                  <span class="field-label">Дата обнаружения поломки</span>
+                  <input class="input" type="date" id="claim-discovery-date">
+                  <span class="field-hint">Уточните, если событие произошло раньше, чем вы его обнаружили.</span>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Что случилось?</span>
+                  <textarea class="input textarea" id="claim-description" rows="5" placeholder="Опишите, что произошло" required minlength="20"></textarea>
+                  <span class="field-hint">Не менее 20 символов.</span>
+                </label>
+
+                <label class="checkbox-field">
+                  <input type="checkbox" id="claim-docs-confirmed">
+                  <span class="checkbox-ui" aria-hidden="true"></span>
+                  <span class="checkbox-label">Подтверждаю, что у меня есть документы для этого случая</span>
+                </label>
+
+                <div id="claim-clarifications" class="clarifications" hidden></div>
+
+                <p class="form-error" id="claim-error" role="status" aria-live="polite"></p>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="claim-submit">Отправить заявление</button>
+                </div>
+              </form>
+            </div>
+
+            <aside class="claim-aside">
+              <div class="card section-card">
+                <h2 class="section-title">Что подготовить</h2>
+                <p class="muted" id="claim-docs-hint">Фото повреждения, чек о покупке и подтверждение стоимости ремонта или суммы ущерба.</p>
+                <p class="muted" id="claim-deadline-hint">Срок подачи — 30 календарных дней с момента события.</p>
+                <label class="field" style="margin-top:16px;">
+                  <span class="field-label">Демо-пример</span>
+                  <select class="input" id="demo-scenario">
+                    <option value="covered">Покрываемый случай</option>
+                    <option value="sudden">Внезапная поломка (потух экран)</option>
+                    <option value="liquid">Не покрывается (жидкость)</option>
+                    <option value="need_info">Нужны уточнения</option>
+                  </select>
+                </label>
+                <button type="button" class="btn btn-ghost" id="demo-fill-btn">Заполнить демо-пример</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- DECISION -->
+        <section id="view-decision" class="view" hidden>
+          <div class="breadcrumbs">
+            <a class="breadcrumb-link" href="#/my-policies">Мои полисы</a>
+          </div>
+          <div class="decision-layout">
+            <div class="decision-main">
+              <p class="eyebrow">Решение готово</p>
+              <h1 class="page-title" id="decision-title">Решение</h1>
+              <p class="page-subtitle" id="decision-subtitle"></p>
+
+              <div class="card section-card">
+                <h2 class="section-title">Основание решения</h2>
+                <p class="decision-explanation" id="decision-explanation"></p>
+                <div id="decision-clause" class="clause-block" hidden>
+                  <p class="clause-meta" id="decision-clause-meta"></p>
+                  <blockquote class="clause-quote" id="decision-clause-quote"></blockquote>
+                </div>
+                <div id="decision-questions" class="questions-block" hidden></div>
+              </div>
+
+              <a class="btn btn-secondary" href="#/my-policies">К моим полисам</a>
+            </div>
+
+            <aside class="decision-aside">
+              <div class="card payout-card" id="payout-card" hidden>
+                <p class="eyebrow">Расчётная выплата</p>
+                <div class="payout-amount" id="payout-amount">—</div>
+                <dl class="buy-meta payout-meta">
+                  <div class="buy-meta-row">
+                    <dt>Сумма ущерба</dt>
+                    <dd id="payout-damage">—</dd>
+                  </div>
+                  <div class="buy-meta-row">
+                    <dt>Франшиза</dt>
+                    <dd id="payout-deductible">—</dd>
+                  </div>
+                  <div class="buy-meta-row">
+                    <dt id="payout-cap-label">Лимит</dt>
+                    <dd id="payout-cap">—</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="card section-card" id="no-payout-card" hidden>
+                <p class="eyebrow">Выплата</p>
+                <p class="muted" id="no-payout-text">Расчёт выплаты не требуется.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Макет сервиса страхования · данные учебного примера</span>
+      </div>
+    </footer>
+  </div>
+
+
+  <div class="payment-overlay" id="payment-modal" hidden>
+    <section class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-title">
+      <button class="payment-close" id="payment-close" type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Завершение оформления</p>
+      <h2 class="payment-title" id="payment-title">Оплата полиса</h2>
+      <p class="payment-subtitle" id="payment-product-name">Выбранный товар</p>
+      <div class="payment-total">
+        <span>К оплате</span>
+        <strong id="payment-total">—</strong>
+      </div>
+      <div class="payment-methods" role="tablist" aria-label="Способ оплаты">
+        <button class="payment-method is-active" id="pay-card-tab" type="button" role="tab" aria-selected="true">Банковская карта</button>
+        <button class="payment-method" id="pay-sbp-tab" type="button" role="tab" aria-selected="false">СБП</button>
+      </div>
+      <form id="card-payment-form" class="payment-form">
+        <label class="field">
+          <span class="field-label">Номер карты</span>
+          <input class="input" id="demo-card-number" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="19" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Имя владельца</span>
+          <input class="input" id="demo-card-name" autocomplete="off" placeholder="IVAN IVANOV" maxlength="40" required>
+        </label>
+        <div class="form-grid payment-card-bottom">
+          <label class="field">
+            <span class="field-label">Срок действия</span>
+            <input class="input" id="demo-card-expiry" inputmode="numeric" autocomplete="off" placeholder="ММ/ГГ" maxlength="5" required>
+          </label>
+          <label class="field">
+            <span class="field-label">CVC</span>
+            <input class="input" id="demo-card-cvc" type="password" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="3" required>
+          </label>
+        </div>
+        <p class="payment-demo-note">Демонстрационная форма. Не вводите данные настоящей карты. Оплата не проводится, данные карты не отправляются и не сохраняются.</p>
+        <p class="form-error" id="payment-error" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary btn-full" id="card-pay-submit" type="submit">Оплатить демо-платёж</button>
+      </form>
+      <div id="sbp-payment-panel" class="sbp-panel" hidden>
+        <div class="sbp-qr" aria-label="Демонстрационный QR-код">
+          <span class="qr-corner qr-one"></span><span class="qr-corner qr-two"></span><span class="qr-corner qr-three"></span>
+          <span class="qr-noise">▦ ▪ ▦ ▪ ▪ ▦ ▪ ▦<br>▪ ▦ ▪ ▦ ▦ ▪ ▦ ▪<br>▦ ▪ ▦ ▪ ▦ ▪ ▪ ▦<br>▪ ▦ ▦ ▪ ▪ ▦ ▦ ▪<br>▦ ▪ ▪ ▦ ▦ ▪ ▦ ▪<br>▪ ▦ ▪ ▦ ▪ ▦ ▪ ▦<br>▦ ▪ ▦ ▪ ▦ ▪ ▦ ▪</span>
+        </div>
+        <h3>Оплата через СБП</h3>
+        <p class="muted">В настоящем сервисе здесь отображался бы QR-код банка. В демо-режиме сканирование не требуется.</p>
+        <p class="payment-demo-note">Нажмите кнопку ниже, чтобы имитировать успешную оплату. Перевод не выполняется.</p>
+        <p class="form-error" id="sbp-error" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary btn-full" id="sbp-pay-submit" type="button">Имитировать оплату через СБП</button>
+      </div>
+      <div class="payment-success" id="payment-success" hidden>
+        <div class="payment-success-mark">✓</div>
+        <h3>Демо-оплата прошла</h3>
+        <p>Платёж не выполнялся. Сейчас откроем ваш оформленный полис.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

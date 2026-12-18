@@ -29,13 +29,38 @@ class PolicyData(unittest.TestCase):
             ids = [c["id"] for c in p["clauses"]]
             self.assertEqual(len(ids), len(set(ids)))
 
-    def test_category_binding(self):
-        self.assertEqual(core.policy_for_category("Электроника"), "A")
-        self.assertEqual(core.policy_for_category("Спорт и отдых"), "B")
-        self.assertIsNone(core.policy_for_category(""))
-        self.assertEqual(core.suggest_policy_for_product(POLICIES, {"category": "Электроника"})["id"], "A")
-        self.assertEqual(core.suggest_policy_for_product(POLICIES, {"category": "Спорт и отдых"})["id"], "B")
-        self.assertIsNone(core.suggest_policy_for_product(POLICIES, {"category": ""}))
+    def test_type_binding(self):
+        """Каждый товар получает полис своего типа, а не первый попавшийся из категории."""
+        expected = {
+            "phone": "C",
+            "headphones": "D",
+            "laptop": "A",
+            "scooter": "E",
+        }
+        for product in core.load_products():
+            policy = core.suggest_policy_for_product(POLICIES, product)
+            self.assertIsNotNone(policy, product["id"])
+            self.assertEqual(policy["id"], expected[product["type"]], product["id"])
+            self.assertTrue(core.is_policy_compatible(policy, product), product["id"])
+
+    def test_incompatible_policy_is_not_suggested(self):
+        phone = {"id": "phone", "type": "phone", "category": "Электроника"}
+        buds = {"id": "buds", "type": "headphones", "category": "Электроника"}
+        self.assertFalse(core.is_policy_compatible(POLICIES["A"], phone))
+        self.assertFalse(core.is_policy_compatible(POLICIES["A"], buds))
+        self.assertEqual(core.suggest_policy_for_product(POLICIES, phone)["id"], "C")
+        self.assertEqual(core.suggest_policy_for_product(POLICIES, buds)["id"], "D")
+
+    def test_unknown_type_has_no_policy(self):
+        self.assertIsNone(core.suggest_policy_for_product(POLICIES, {"type": "", "category": "Электроника"}))
+        self.assertIsNone(core.suggest_policy_for_product(POLICIES, {"type": "toaster", "category": "Электроника"}))
+
+    def test_each_type_has_at_most_one_policy(self):
+        seen = set()
+        for policy in POLICIES.values():
+            for product_type in policy.get("product_types", []):
+                self.assertNotIn(product_type, seen, product_type)
+                seen.add(product_type)
 
 
 class Money(unittest.TestCase):
@@ -43,6 +68,9 @@ class Money(unittest.TestCase):
         self.assertEqual(core.policy_price(A, 64990), 149)   # фиксированная цена, не процент
         self.assertEqual(core.policy_price(B, 38990), 299)
         self.assertEqual(core.policy_price(A, 1000), 149)
+        self.assertEqual(core.policy_price(POLICIES["C"], 29990), 199)
+        self.assertEqual(core.policy_price(POLICIES["D"], 5990), 59)
+        self.assertEqual(core.policy_price(POLICIES["E"], 38990), 249)
 
     def test_payout_min_damage_limit_no_deductible(self):
         r = core.calc_payout(A, 64990, 20000)

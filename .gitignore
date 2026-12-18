@@ -3,3 +3,6 @@ data/store.json
 data/store.tmp
 __pycache__/
 *.pyc
+
+# Локальные отчёты тестирования
+reports/
